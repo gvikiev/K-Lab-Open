@@ -11,7 +11,7 @@ names the release.
 ## Download K-Lab
 
 The ready-to-run program is attached to each release of this repository:
-**[Releases → latest](https://github.com/gvikiev/K-Lab-Open/releases/latest)** → `K-Lab-<version>-win-x64.zip`
+**[Releases](https://github.com/gvikiev/K-Lab-Open/releases)** → the newest release → Assets → `K-Lab-<version>-win-x64.zip`
 (Windows 10/11 x64, nothing else to install). Unzip it and follow `INSTALL-EN.md` (English) or `INSTALL-RU.md` (Russian)
 inside the archive.
 
