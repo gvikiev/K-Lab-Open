@@ -12,6 +12,13 @@ K-Lab shoots with a **Pentax K200D** connected to your computer by USB: shutter 
 compensation from the screen, Test Shot instead of Live View, Bulb, sequences and intervals, RAW+JPEG straight into a session
 folder, and a review of the shots with hints on sharpness, exposure and composition.
 
+![K-Lab Session screen: the camera panel on the right (exposure, ISO, EV, Capture, Test Shot, AF, sequences), the last shot in the middle, its data and the filmstrip](docs/images/k-lab-session.png)
+
+<sub>The Session screen. Right: camera control - shutter, aperture, ISO and EV as the mode dial allows, the Capture, Test and AF
+buttons, sequences and intervals. Middle: the last shot with its histogram and exposure hints; below: the session's shots.
+Pictured with the built-in camera simulator fed with a real photo. / Экран съёмки: справа — управление камерой, в центре
+— последний кадр и его данные, внизу — кадры сессии. Снято со встроенным симулятором камеры на настоящей фотографии.</sub>
+
 ## Install in three steps
 
 1. **Download** the zip above, right-click it → Properties → tick **Unblock** → OK, then **Extract All** into a folder such
