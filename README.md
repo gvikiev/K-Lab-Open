@@ -10,6 +10,10 @@ names the release.
 
 ## Download K-Lab
 
+### ⬇ [Download K-Lab 0.10.0 for Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.0/K-Lab-0.10.0-win-x64.zip)
+
+**⬇ [Скачать K-Lab 0.10.0 для Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.0/K-Lab-0.10.0-win-x64.zip)**
+
 The ready-to-run program is attached to each release of this repository:
 **[Releases](https://github.com/gvikiev/K-Lab-Open/releases)** → the newest release → Assets → `K-Lab-<version>-win-x64.zip`
 (Windows 10/11 x64, nothing else to install). Unzip it and follow `INSTALL-EN.md` (English) or `INSTALL-RU.md` (Russian)
