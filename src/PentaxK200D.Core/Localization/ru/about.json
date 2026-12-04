@@ -1,0 +1,15 @@
+{
+  "Close": "Закрыть",
+  "Close About": "Закрыть окно «О программе»",
+  "Open licence agreement": "Открыть лицензионное соглашение",
+  "Opens Licenses\\K-Lab-LICENSE.txt - the licence agreement of this application": "Открывает Licenses\\K-Lab-LICENSE.txt — лицензионное соглашение этой программы",
+  "Open LGPL-3.0 license": "Открыть лицензию LGPL-3.0",
+  "Opens Licenses\\LICENSE-LGPL-3.0.txt shipped next to the application": "Открывает Licenses\\LICENSE-LGPL-3.0.txt из папки программы",
+  "Open NOTICE": "Открыть NOTICE",
+  "Opens Licenses\\NOTICE.md shipped next to the application": "Открывает Licenses\\NOTICE.md из папки программы",
+  "Open logs folder": "Открыть папку журналов",
+  "Crash logs and per-run protocol traces": "Журналы сбоев и трассировки протокола по запускам",
+  "Application": "Программа",
+  "Third-party components": "Сторонние компоненты",
+  "Warranty": "Гарантии"
+}

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pentax.Pslr.Tests/Pentax.Pslr.Tests.csproj" />
+    <Project Path="src/Pentax.Pslr/Pentax.Pslr.csproj" />
+    <Project Path="src/PentaxK200D.Camera.Tests/PentaxK200D.Camera.Tests.csproj" />
+    <Project Path="src/PentaxK200D.Camera/PentaxK200D.Camera.csproj" />
+    <Project Path="src/PentaxK200D.CameraBroker/PentaxK200D.CameraBroker.csproj" />
+    <Project Path="src/PentaxK200D.Core/PentaxK200D.Core.csproj" />
+    <Project Path="src/PentaxK200D.Sessions/PentaxK200D.Sessions.csproj" />
+  </Folder>
+</Solution>

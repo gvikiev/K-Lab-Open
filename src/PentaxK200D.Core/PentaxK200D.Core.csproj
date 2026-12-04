@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- the documentation built into the app, see Help/HelpLibrary.cs -->
+    <EmbeddedResource Include="Help/Content/ru/*.md" LogicalName="help/ru/%(Filename).md" />
+    <EmbeddedResource Include="Help/Content/en/*.md" LogicalName="help/en/%(Filename).md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the Russian interface texts, see Localization/Loc.cs -->
+    <EmbeddedResource Include="Localization/ru/*.json" LogicalName="loc/ru/%(Filename).json" />
+    <EmbeddedResource Include="Localization/ru-text/*.json" LogicalName="loc/ru-text/%(Filename).json" />
+  </ItemGroup>
+
+</Project>

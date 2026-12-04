@@ -1,0 +1,18 @@
+{
+  "Rules folder": "Папка правил",
+  "The folder with your rule packs in the making, books and styles": "Папка с вашими наборами в работе, книгами и стилями",
+  "Open workspace folder": "Открыть рабочую папку",
+  "Wished measurements…": "Нужные измерения…",
+  "Write the measurements your books ask for (md and CSV) to a folder": "Записать измерения, которых просят ваши книги (md и CSV), в папку",
+  "Export measurement backlog": "Выгрузить список нужных измерений",
+  "Saves a zip for support: the logs of the last 14 days plus app, Windows and .NET versions and whether the app runs as administrator. No photos; your user name and profile path are removed.": "Сохраняет zip для поддержки: журналы за 14 дней, версии программы, Windows и .NET и запущена ли программа от администратора. Без фото; имя пользователя и путь к профилю удаляются.",
+  "Export diagnostics": "Экспорт диагностики",
+  "Export diagnostics…": "Экспорт диагностики…",
+  "Full protocol trace (every CDB/status/sense word) and crash logs.": "Полная трассировка протокола (каждое слово CDB/status/sense) и журналы сбоев.",
+  "Open log folder": "Открыть папку журналов",
+  "Clears this list only - the log files on disk are kept.": "Очищает только этот список — файлы журналов на диске остаются.",
+  "Clear the list": "Очистить список",
+  "Clear": "Очистить",
+  "entries": "записей",
+  "No camera calls yet.": "Обращений к камере пока не было."
+}

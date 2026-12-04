@@ -1,0 +1,9 @@
+{
+  "OK": "ОК",
+  "Session name": "Название сессии",
+  "A session needs a name - it is shown in the session list and the window title.": "Сессии нужно название: оно видно в списке сессий и в заголовке окна.",
+  "Renaming does not rename the folder.": "Переименование не меняет имя папки.",
+  "Notes": "Заметки",
+  "Session notes": "Заметки о сессии",
+  "Save session properties": "Сохранить свойства сессии"
+}

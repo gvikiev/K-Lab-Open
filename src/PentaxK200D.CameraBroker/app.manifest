@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <!--
+    The camera helper is the only process that needs administrator rights: SCSI pass-through
+    (IOCTL_SCSI_PASS_THROUGH_DIRECT) fails with access denied otherwise (audit P1-8). The app starts it with the "runas"
+    verb (one UAC prompt); the manifest makes sure it is elevated however it is started.
+  -->
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+</assembly>

@@ -1,0 +1,11 @@
+{
+  "Connection lost": "Связь потеряна",
+  "Camera notice": "Сообщение камеры",
+  "Camera error": "Ошибка камеры",
+  "Region: luma {0} · highlights {1} % · contrast {2} · detail {3} %": "Область: яркость {0} · света {1} % · контраст {2} · детали {3} %",
+  "AF region: luma {0} · highlights {1} % · contrast {2} · detail {3} %": "Область AF: яркость {0} · света {1} % · контраст {2} · детали {3} %",
+  "(none)": "(нет)",
+  "No measurement favours either shot beyond its margin.": "Ни одно измерение не говорит в пользу какого-либо кадра сверх порога.",
+  "test shot##caption": "пробный кадр",
+  "Fit##zoom": "Вписано"
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- No UseWPF here (audit P1-12): the camera orchestration, protocol mappings, value parsers and
+         capture-file validation this project holds have no business depending on WPF, and keeping them out
+         of the UI application is what makes them unit-testable without referencing the UI assembly. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pentax.Pslr\Pentax.Pslr.csproj" />
+    <ProjectReference Include="..\PentaxK200D.Core\PentaxK200D.Core.csproj" />
+    <ProjectReference Include="..\PentaxK200D.Sessions\PentaxK200D.Sessions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PentaxK200D.Camera.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Camera simulator (Simulation/): three synthetic sample frames, no real photographs. See docs/camera-simulator.md. -->
+    <EmbeddedResource Include="Simulation\Frames\*.jpg" />
+  </ItemGroup>
+
+</Project>

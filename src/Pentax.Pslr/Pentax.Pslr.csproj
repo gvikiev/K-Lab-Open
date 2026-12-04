@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <PackageLicenseFile>LICENSE-LGPL-3.0.txt</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Only for NativeLayoutTests (audit 15 Nov 2026 P-04): pins the P/Invoke struct layout. -->
+    <InternalsVisibleTo Include="Pentax.Pslr.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="LICENSE-LGPL-3.0.txt" Pack="true" PackagePath="\" />
+    <None Include="NOTICE.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

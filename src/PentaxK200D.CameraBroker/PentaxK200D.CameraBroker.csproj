@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Audit F-07 / roadmap C2: the elevated camera helper. The app itself runs without administrator rights and starts
+       this process (one UAC prompt) for the SCSI pass-through only. No window: WinExe without UI. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- File description Windows shows (Task Manager, file properties); the assembly keeps its name. -->
+    <AssemblyTitle>K-Lab camera helper</AssemblyTitle>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Its own copy of the app icon: this project is part of the open layer (K-Lab-Open) and must build without the app. -->
+    <ApplicationIcon>AppIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PentaxK200D.Camera\PentaxK200D.Camera.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- MCP stage 1a (audit 28.11.2026 §2.3): sessions and the Review library, moved out of PentaxK200D.Camera so that a
+       process can read them without getting the camera code. Namespaces are unchanged (PentaxK200D.Camera.Sessions /
+       .Library). Never reference PentaxK200D.Camera or Pentax.Pslr from here. Windows: the Recycle Bin. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PentaxK200D.Core\PentaxK200D.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PresetStore reads and writes with the same JSON rules (SessionJson). -->
+    <InternalsVisibleTo Include="PentaxK200D.Camera" />
+    <InternalsVisibleTo Include="PentaxK200D.Camera.Tests" />
+  </ItemGroup>
+
+</Project>
