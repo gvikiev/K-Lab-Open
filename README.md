@@ -6,7 +6,18 @@ rights - so anyone can read exactly what runs with those rights and what is sent
 
 The K-Lab application itself (user interface, photo analysis, advice rules, local AI, the MCP server) is free of charge but
 closed; it is built on these libraries. This repository is a snapshot of the open layer for each K-Lab release - the tag
-names the release. Builds of the application: see the K-Lab release page.
+names the release.
+
+## Download K-Lab
+
+The ready-to-run program is attached to each release of this repository:
+**[Releases → latest](https://github.com/gvikiev/K-Lab-Open/releases/latest)** → `K-Lab-<version>-win-x64.zip`
+(Windows 10/11 x64, nothing else to install). Unzip it and follow `INSTALL-EN.md` (English) or `INSTALL-RU.md` (Russian)
+inside the archive.
+
+Note: that zip is the **closed K-Lab application**, free of charge under its own licence agreement (`LICENSE.txt` in the
+zip) - it is not covered by the LGPL of this repository. The source in this repository is the open layer it is built on;
+the release's tag is the exact snapshot it was built from.
 
 ## What is here
 
