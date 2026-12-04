@@ -1,8 +1,8 @@
 # K-Lab — control your Pentax K200D from Windows
 
-### ⬇ [Download K-Lab 0.10.0 for Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.0/K-Lab-0.10.0-win-x64.zip)
+### ⬇ [Download K-Lab 0.10.1 for Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.1/K-Lab-0.10.1-win-x64.zip)
 
-**⬇ [Скачать K-Lab 0.10.0 для Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.0/K-Lab-0.10.0-win-x64.zip)**
+**⬇ [Скачать K-Lab 0.10.1 для Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.1/K-Lab-0.10.1-win-x64.zip)**
 
 Free beta. Windows 10/11, 64-bit. Nothing else to install.
 

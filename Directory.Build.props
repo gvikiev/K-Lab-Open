@@ -1,8 +1,8 @@
-﻿<Project>
-  <!-- K-Lab Open: the open layer of K-Lab 0.10.0-preview, exported by build/export-open.ps1 in the K-Lab repository. -->
+<Project>
+  <!-- K-Lab Open: the open layer of K-Lab 0.10.1-preview, exported by build/export-open.ps1 in the K-Lab repository. -->
   <PropertyGroup>
-    <Version>0.10.0</Version>
-    <InformationalVersion>0.10.0-preview</InformationalVersion>
+    <Version>0.10.1</Version>
+    <InformationalVersion>0.10.1-preview</InformationalVersion>
     <Product>K-Lab Open</Product>
     <Copyright>Copyright (c) 2026 Stanislav Kvashchuk and Vitalii Hlushchenko. LGPL-3.0.</Copyright>
   </PropertyGroup>

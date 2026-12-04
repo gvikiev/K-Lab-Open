@@ -48,6 +48,10 @@ public static class CameraFailureClassifier
     // UAC prompt) first; an interval pauses instead of stopping.
     private const string HelperStoppedPrefix = "The camera helper process stopped unexpectedly";
 
+    // CameraBrokerClient.HelperNotAnsweringMessage (audit K7): the helper is alive but answered nothing within the safety bound - to the
+    // photographer the same as a lost link.
+    private const string HelperNotAnsweringPrefix = "The camera helper is not answering";
+
     // WindowsScsiTransport.AccessDeniedMessage: the camera is there, the process is not elevated.
     private const string AccessDeniedPrefix = "Access denied to the camera";
 
@@ -76,7 +80,8 @@ public static class CameraFailureClassifier
             || message.StartsWith(ScsiCommandFailedPrefix, StringComparison.OrdinalIgnoreCase)
             || message.StartsWith(ShortTransferPrefix, StringComparison.OrdinalIgnoreCase)
             || message.StartsWith(BulbDeviceLostPrefix, StringComparison.OrdinalIgnoreCase)
-            || message.StartsWith(HelperStoppedPrefix, StringComparison.OrdinalIgnoreCase))
+            || message.StartsWith(HelperStoppedPrefix, StringComparison.OrdinalIgnoreCase)
+            || message.StartsWith(HelperNotAnsweringPrefix, StringComparison.OrdinalIgnoreCase))
         {
             return CameraFailureKind.LinkLost;
         }

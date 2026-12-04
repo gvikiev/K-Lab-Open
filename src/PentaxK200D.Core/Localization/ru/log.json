@@ -6,6 +6,8 @@
   "Write the measurements your books ask for (md and CSV) to a folder": "Записать измерения, которых просят ваши книги (md и CSV), в папку",
   "Export measurement backlog": "Выгрузить список нужных измерений",
   "Saves a zip for support: the logs of the last 14 days plus app, Windows and .NET versions and whether the app runs as administrator. No photos; your user name and profile path are removed.": "Сохраняет zip для поддержки: журналы за 14 дней, версии программы, Windows и .NET и запущена ли программа от администратора. Без фото; имя пользователя и путь к профилю удаляются.",
+  "Send feedback": "Отправить отзыв",
+  "Opens the project page where you can report a problem, wrong advice or an idea. Attach the diagnostics zip yourself if it helps - nothing is sent from the app.": "Открывает страницу проекта, где можно сообщить о проблеме, неверном совете или идее. Архив диагностики при желании приложите сами — приложение ничего не отправляет.",
   "Export diagnostics": "Экспорт диагностики",
   "Export diagnostics…": "Экспорт диагностики…",
   "Full protocol trace (every CDB/status/sense word) and crash logs.": "Полная трассировка протокола (каждое слово CDB/status/sense) и журналы сбоев.",

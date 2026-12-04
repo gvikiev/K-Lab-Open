@@ -62,11 +62,11 @@ long as the assistant program itself sends nothing.
 ## Switch off and check
 
 - Untick `Let an agent read the folders below`: a running server stops answering at once.
-- After changing folders or ticks, restart the assistant program.
+- Changes to folders or ticks apply to a running server at its next call - no restart. A tool that is switched off answers "not_allowed" and says what to switch on. If the assistant shows no K-Lab tools at all, restart it once.
 - Every request is journalled next to the other logs: mcp_*.log in the log folder (which frame, when, which client; not the data).
 
 ## It does not work
 
-- "No access": check that access is on and a folder is added, then restart the assistant.
+- "not_allowed": the access it names is off here - switch it on in Settings → External agent and ask again; no restart is needed.
 - A frame has no analysis, or an outdated one: analyse the frames here again.
 - You moved the app to another folder: copy the configuration again.

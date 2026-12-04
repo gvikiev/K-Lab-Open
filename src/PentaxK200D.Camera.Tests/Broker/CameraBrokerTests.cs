@@ -295,6 +295,57 @@ public sealed class CameraBrokerTests
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(10), $"took {watch.Elapsed}");
     }
 
+    // ---- audit K7: a helper that is alive but stuck must not freeze a short call for ever --------------------------------------------
+
+    [Fact]
+    public async Task AStuckHelper_FailsAShortCallWithinTheSafetyBound_AndCancelsTheRequest()
+    {
+        var fake = new FakeCameraService { BlockStatusUntilCancelled = true };
+        await using var harness = await BrokerHarness.StartAsync(fake, answerTimeout: TimeSpan.FromMilliseconds(400));
+
+        var status = await harness.Client.GetStatusAsync().WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.False(status.IsConnected);
+        Assert.StartsWith("The camera helper is not answering", status.RawText);
+        Assert.True(await fake.StatusCancelled.Task.WaitAsync(TimeSpan.FromSeconds(10)));   // the helper was told to give up too
+    }
+
+    [Fact]
+    public async Task AShortCallThatIsStuck_MapsToTheUsualFailureOfItsKind()
+    {
+        var fake = new FakeCameraService { BlockStatusUntilCancelled = true };
+        await using var harness = await BrokerHarness.StartAsync(fake, answerTimeout: TimeSpan.FromMilliseconds(300));
+        Assert.Equal(CameraFailureKind.LinkLost, CameraFailureClassifier.Classify(CameraBrokerClient.HelperNotAnsweringMessage));
+
+        var status = await harness.Client.GetStatusAsync().WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.False(status.IsConnected);
+    }
+
+    [Fact]
+    public async Task WhileACaptureRuns_AShortCallIsNotCutShort()
+    {
+        // A short call waits behind a long exposure on the helper (it serves one request at a time) - it must not time out there.
+        var fake = new FakeCameraService { BlockCaptureUntilCancelled = true };
+        await using var harness = await BrokerHarness.StartAsync(fake, answerTimeout: TimeSpan.FromMilliseconds(200));
+
+        using var cancel = new CancellationTokenSource();
+        var capture = harness.Client.CaptureAsync(new CaptureRequest { OutputDirectory = "x" }, cancel.Token);
+        await fake.CaptureStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+        var status = harness.Client.GetStatusAsync();
+        await Task.Delay(900);
+
+        if (status.IsCompleted)
+        {
+            // the helper answered it meanwhile: fine, as long as it was not the safety bound that ended it
+            Assert.False((await status).RawText?.StartsWith("The camera helper is not answering", StringComparison.Ordinal) is true,
+                "a short call made during a capture was cut short");
+        }
+
+        cancel.Cancel();
+        try { await capture.WaitAsync(TimeSpan.FromSeconds(10)); } catch (OperationCanceledException) { }
+    }
+
     [Fact]
     public async Task AThrowingLogSubscriber_DoesNotLeaveLaterCallsHanging()
     {
@@ -362,7 +413,7 @@ public sealed class CameraBrokerTests
 
         public CameraConnectionOptions? LastOptions { get; private set; }
 
-        public static async Task<BrokerHarness> StartAsync(ICameraService service, int timeoutSeconds = 15, Func<string, string?>? validate = null)
+        public static async Task<BrokerHarness> StartAsync(ICameraService service, int timeoutSeconds = 15, Func<string, string?>? validate = null, TimeSpan? answerTimeout = null)
         {
             var harness = new BrokerHarness();
             harness.Client = new CameraBrokerClient(
@@ -377,7 +428,8 @@ public sealed class CameraBrokerTests
                     });
                     return Task.FromResult(true);
                 },
-                new Options(timeoutSeconds));
+                new Options(timeoutSeconds),
+                answerTimeout: answerTimeout);
             await Task.CompletedTask;
             return harness;
         }

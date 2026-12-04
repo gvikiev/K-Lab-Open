@@ -27,7 +27,7 @@ link, the end of a sequence, a long exposure.
 
 ## Photo advice and Rules
 
-- `Show photo advice` - off by default;
+- `Show photo advice` - on by default (beta);
 - `Detail`, `Genre` - how much is said, and the default genre;
 - `Show hidden advice again` - bring back what was hidden as intentional;
 - the Rules mode switch shows or hides the Rules page.

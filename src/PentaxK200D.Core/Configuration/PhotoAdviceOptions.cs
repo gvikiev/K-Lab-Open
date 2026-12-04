@@ -11,15 +11,16 @@ public enum AdviceMode
 }
 
 /// <summary>
-/// ONNX plan v7 F-6 / T6.9: Settings → Photo advice, kept in its own file (<c>%AppData%\PentaxK200D\photo-advice.json</c>). Off by
-/// default: every rule is Experimental until the photographers' labelled set has measured its precision (gate G5b, ADR-13 item 6).
+/// ONNX plan v7 F-6 / T6.9: Settings → Photo advice, kept in its own file (<c>%AppData%\PentaxK200D\photo-advice.json</c>). On by
+/// default since the beta decision of 4 Dec 2026 (the beta measures the bundled packs); every rule is still Experimental until the
+/// photographers' labelled set has measured its precision (gate G5b, ADR-13 item 6). A file that says <c>Enabled: false</c> stays off.
 /// </summary>
 public sealed record PhotoAdviceOptions
 {
     public static PhotoAdviceOptions Default { get; } = new();
 
     /// <summary>Show composition and light advice under the analysed shot.</summary>
-    public bool Enabled { get; init; }
+    public bool Enabled { get; init; } = true;
 
     public AdviceMode Mode { get; init; } = AdviceMode.Beginner;
 

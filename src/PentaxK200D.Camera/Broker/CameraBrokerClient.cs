@@ -41,7 +41,17 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     public const string BrokerLostMessage =
         "The camera helper process stopped unexpectedly. The next camera action starts it again.";
 
+    /// <summary>Audit K7: a short call (status, settings, a setting, AF, AE lock) got no answer within the safety bound - the helper
+    /// is alive but stuck. Starts like a lost link for <see cref="CameraFailureClassifier"/>.</summary>
+    public const string HelperNotAnsweringMessage =
+        "The camera helper is not answering. Close K-Lab and start it again; if the camera stays silent, switch it off and on.";
+
     private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(90);
+
+    /// <summary>Audit K7: how long a short call may wait for the helper's answer. A safety ceiling, not a camera timeout - the camera's own
+    /// SCSI timeouts are far shorter. Not applied while a capture or an import runs: the helper then serves one request at a time and a
+    /// short call legitimately waits behind it (a Bulb exposure can take an hour).</summary>
+    private static readonly TimeSpan DefaultAnswerTimeout = TimeSpan.FromSeconds(60);
     private static readonly TimeSpan EndBulbTimeout = TimeSpan.FromSeconds(3);
 
     private readonly Func<string, CancellationToken, Task<bool>> _launchBroker;
@@ -54,6 +64,7 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     private Stream? _pipe;
     private CancellationTokenSource? _readerCancellation;
     private long _nextId;
+    private int _longCalls;
     private bool _declined;
     private bool _disposed;
 
@@ -67,9 +78,11 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
         ICameraConnectionOptionsProvider optionsProvider,
         Func<bool>? mayPrompt = null,
         Func<string, CancellationToken, Task<Stream>>? connectToPipe = null,
-        TimeSpan? helloTimeout = null)
+        TimeSpan? helloTimeout = null,
+        TimeSpan? answerTimeout = null)
     {
         _helloTimeout = helloTimeout ?? ConnectTimeout;
+        _answerTimeout = answerTimeout ?? DefaultAnswerTimeout;
         _launchBroker = launchBroker;
         _optionsProvider = optionsProvider;
         _mayPrompt = mayPrompt ?? (() => true);
@@ -77,6 +90,8 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     }
 
     private readonly Func<string, CancellationToken, Task<Stream>> _connectToPipe;
+
+    private readonly TimeSpan _answerTimeout;
 
     /// <summary>How long the helper may take to send its Hello once the pipe is connected (test seam).</summary>
     private readonly TimeSpan _helloTimeout;
@@ -89,7 +104,7 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     {
         try
         {
-            return await CallAsync<CameraStatus>(BrokerMethods.GetStatus, null, cancellationToken).ConfigureAwait(false);
+            return await CallAsync<CameraStatus>(BrokerMethods.GetStatus, null, cancellationToken, shortCall: true).ConfigureAwait(false);
         }
         catch (BrokerUnavailableException ex)
         {
@@ -101,7 +116,7 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     {
         try
         {
-            return await CallAsync<CameraSettings>(BrokerMethods.GetSettings, null, cancellationToken).ConfigureAwait(false);
+            return await CallAsync<CameraSettings>(BrokerMethods.GetSettings, null, cancellationToken, shortCall: true).ConfigureAwait(false);
         }
         catch (BrokerUnavailableException ex)
         {
@@ -114,7 +129,7 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     {
         try
         {
-            return await CallAsync<CaptureResult>(BrokerMethods.Capture, BrokerProtocol.ToPayload(request), cancellationToken).ConfigureAwait(false);
+            return await CallLongAsync<CaptureResult>(BrokerMethods.Capture, BrokerProtocol.ToPayload(request), cancellationToken).ConfigureAwait(false);
         }
         catch (BrokerUnavailableException ex)
         {
@@ -149,7 +164,7 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     {
         try
         {
-            return await CallAsync<CameraSettingsResult>(BrokerMethods.ApplySettings, BrokerProtocol.ToPayload(update), cancellationToken).ConfigureAwait(false);
+            return await CallAsync<CameraSettingsResult>(BrokerMethods.ApplySettings, BrokerProtocol.ToPayload(update), cancellationToken, shortCall: true).ConfigureAwait(false);
         }
         catch (BrokerUnavailableException ex)
         {
@@ -185,7 +200,7 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
     {
         try
         {
-            return await CallAsync<ImportResult>(BrokerMethods.ImportPendingFrames, BrokerProtocol.ToPayload(request), cancellationToken).ConfigureAwait(false);
+            return await CallLongAsync<ImportResult>(BrokerMethods.ImportPendingFrames, BrokerProtocol.ToPayload(request), cancellationToken).ConfigureAwait(false);
         }
         catch (BrokerUnavailableException ex)
         {
@@ -200,7 +215,7 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
         try
         {
             JsonElement? payload = argument is null ? null : BrokerProtocol.ToPayload(argument);
-            return await CallAsync<bool>(method, payload, cancellationToken).ConfigureAwait(false);
+            return await CallAsync<bool>(method, payload, cancellationToken, shortCall: true).ConfigureAwait(false);
         }
         catch (BrokerUnavailableException ex)
         {
@@ -210,10 +225,28 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
         }
     }
 
+    /// <summary>A capture or an import: no answer bound (a Bulb exposure or a big download takes as long as it takes), and short calls
+    /// made meanwhile are not bounded either (<see cref="DefaultAnswerTimeout"/>).</summary>
+    private async Task<T> CallLongAsync<T>(string method, JsonElement? payload, CancellationToken cancellationToken)
+    {
+        Interlocked.Increment(ref _longCalls);
+        try
+        {
+            return await CallAsync<T>(method, payload, cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            Interlocked.Decrement(ref _longCalls);
+        }
+    }
+
     /// <param name="maxWait">When set, the wait for the answer gives up after this long with <see cref="TimeoutException"/>
     /// (the request stays cancelled on the broker side). Without it the call waits for the broker's own answer.</param>
+    /// <param name="shortCall">Audit K7: a short call with no <paramref name="maxWait"/> still gets the safety bound, unless a capture or
+    /// an import is running; a bound that runs out cancels the request and fails as <see cref="BrokerUnavailableException"/>
+    /// (<see cref="HelperNotAnsweringMessage"/>) - the callers already map that to a failed result.</param>
     private async Task<T> CallAsync<T>(
-        string method, JsonElement? payload, CancellationToken cancellationToken, bool allowLaunch = true, TimeSpan? maxWait = null)
+        string method, JsonElement? payload, CancellationToken cancellationToken, bool allowLaunch = true, TimeSpan? maxWait = null, bool shortCall = false)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         cancellationToken.ThrowIfCancellationRequested();
@@ -248,9 +281,21 @@ public sealed class CameraBrokerClient : ICameraService, IDisposable
             BrokerMessage response;
             using (cancellationToken.Register(() => _ = SendCancelAsync(pipe, id)))
             {
-                response = maxWait is { } bound
-                    ? await completion.Task.WaitAsync(bound).ConfigureAwait(false)
-                    : await completion.Task.ConfigureAwait(false);
+                var safetyBound = maxWait is null && shortCall && Volatile.Read(ref _longCalls) == 0 ? _answerTimeout : (TimeSpan?)null;
+                try
+                {
+                    response = maxWait is { } bound
+                        ? await completion.Task.WaitAsync(bound).ConfigureAwait(false)
+                        : safetyBound is { } ceiling
+                            ? await completion.Task.WaitAsync(ceiling).ConfigureAwait(false)
+                            : await completion.Task.ConfigureAwait(false);
+                }
+                catch (TimeoutException) when (maxWait is null && safetyBound is not null)
+                {
+                    _ = SendCancelAsync(pipe, id);
+                    Emit(CameraLogLevel.Error, $"Pentax.Pslr: {method}: no answer from the camera helper in {safetyBound.Value.TotalSeconds:0} s");
+                    throw new BrokerUnavailableException(HelperNotAnsweringMessage);
+                }
             }
 
             if (response.Ok)
