@@ -7,7 +7,8 @@ looking at what came out.
 
 - **Session** - shooting with the camera into a session folder. Only this mode talks to the camera.
 - **Review** - looking through photos without the camera: any session or any folder of photos.
-- **Rules** - your own rules that judge a photo. The button can be hidden in [Settings](settings).
+- **Rules** - your own rules that judge a photo. Off by default: the button and the start-window card appear only after you turn on
+  `Rules mode` in [Settings](settings). The two ready rule packs (portrait, product) work without it.
 
 Below them: **Settings**, the camera call log, this documentation and the About box.
 

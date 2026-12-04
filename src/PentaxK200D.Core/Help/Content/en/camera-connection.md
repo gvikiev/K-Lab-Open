@@ -2,10 +2,10 @@
 
 ## Once
 
-1. In the camera menu: Set-up → USB Connection → **PC** (Mass Storage). PTP does not work.
-2. Connect the cable and switch the camera on.
-3. Start the app. At the first camera action Windows asks once about the camera helper - answer Yes: without administrator rights the
-   camera cannot be commanded.
+1. In the camera menu: Set-up → USB Connection → **PC** (Mass Storage). The only other choice, PictBridge (PTP), does not work with K-Lab.
+2. Switch the camera off, connect the cable, then switch the camera on: the K200D applies the USB mode when it starts.
+3. Start the app. When the start window first checks the camera, Windows asks about the camera helper (unsigned, publisher unknown in this beta) - answer
+   Yes: without administrator rights the camera cannot be commanded. If you answer No, Review still works and `Check again` asks once more.
 
 ## When the camera does not answer
 

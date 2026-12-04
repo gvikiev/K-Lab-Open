@@ -32,6 +32,11 @@ public sealed class CameraConnectionOptions
 
     public string AutoFocusKey { get; set; } = "F";
 
+    /// <summary>The Capture page's "Autofocus before each shot" box, kept between runs until the photographer changes it again
+    /// (beta audit 4 Dec 2026: with a manual lens it must stay off). On for a settings file that does not mention it. App
+    /// preference, not used by the camera service - the shot request carries the value.</summary>
+    public bool AutoFocusBeforeShot { get; set; } = true;
+
     /// <summary>FR v1.0 FR-PRV-05 (21 Nov 2026): luma (0-255) from which the preview's clipping overlay marks a highlight.
     /// Display only - the analysis' own clipping metrics keep their fixed, versioned thresholds.</summary>
     public int OverlayHighlightLevel { get; set; } = 250;

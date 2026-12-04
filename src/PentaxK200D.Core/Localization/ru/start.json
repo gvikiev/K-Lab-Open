@@ -39,7 +39,7 @@
   "The USB cable is connected and the camera is switched on.": "USB-кабель подключён, камера включена.",
   "In the camera menu, Set-up → USB Connection is set to": "В меню камеры Set-up → USB Connection выбрано",
   "(Mass Storage), not PTP.": "(Mass Storage), а не PTP.",
-  "This app is running as Administrator (the camera's SCSI commands need elevation).": "Программа запущена от имени администратора (командам SCSI камеры нужны права).",
+  "Windows asked to allow the camera helper and the answer was Yes (K-Lab itself runs as an ordinary program).": "Windows спросила разрешение для помощника камеры, и вы ответили «Да» (сама K-Lab работает как обычная программа).",
   "Check again": "Проверить снова",
   "Ask the camera for its status once more.": "Ещё раз запросить состояние камеры.",
   "Check camera connection again": "Проверить подключение камеры снова",
@@ -71,7 +71,8 @@
   "Delete selected…": "Удалить выбранные…",
   "Clear selection": "Снять выбор",
   "Loading sessions…": "Сессии загружаются…",
-  "No sessions yet. Create one on the right, or look through an existing folder of shots with \"Open folder…\".": "Сессий пока нет. Создайте справа или откройте готовую папку снимков кнопкой «Открыть папку…».",
+  "Blank keeps timestamp names (k200d_…); otherwise Prefix_0001, Prefix_0002, … - or a template such as": "Пусто - имена по времени (k200d_…); иначе Префикс_0001, Префикс_0002, … - или шаблон, например",
+  "No sessions yet. Start one with the Session card once the camera answers, or look through an existing folder of shots with \"Open folder…\".": "Сессий пока нет. Начните новую на карточке «Съёмка», когда камера ответит, или откройте готовую папку снимков кнопкой «Открыть папку…».",
   "No matching sessions": "Ничего не найдено",
   "Clear search": "Очистить поиск"
 }

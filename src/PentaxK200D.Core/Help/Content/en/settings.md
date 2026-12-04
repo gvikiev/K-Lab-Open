@@ -30,6 +30,7 @@ link, the end of a sequence, a long exposure.
 - `Show photo advice` - on by default (beta);
 - `Detail`, `Genre` - how much is said, and the default genre;
 - `Show hidden advice again` - bring back what was hidden as intentional;
-- the Rules mode switch shows or hides the Rules page.
+- `Rules mode` shows or hides the Rules page and the start-window card. It is **off by default**. While it is off, installed packs,
+  including the two shipped ones (portrait, product), keep advising; only style packs wait for it.
 
 `Compatibility check` checks everything and writes a report. Model providers: [AI providers](ai-providers).

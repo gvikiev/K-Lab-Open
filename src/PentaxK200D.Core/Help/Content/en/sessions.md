@@ -4,7 +4,8 @@ A session is a folder on the computer that gets every kept shot of a shoot, with
 
 ## The start window
 
-First choose where to go: Session, Review or Rules. The choice is not remembered.
+First choose where to go: Session, Review or Rules (Rules is there only if `Rules mode` is on in [Settings](settings); it is off by default).
+The choice is not remembered. The Session card unlocks only while the start window shows that the camera responds; Review needs no camera.
 
 - `Create session` - a new session: name, folder (by default from [Settings](settings)) and, if you like, a file name prefix or a
   template such as {Session}_{N:0000}_{Date}.

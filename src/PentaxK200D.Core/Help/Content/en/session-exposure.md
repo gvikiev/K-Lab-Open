@@ -34,4 +34,5 @@ computers.
 
 ## Flash and lens
 
-In P, Sv, Tv, Av and M the built-in flash is raised by hand. With the lens aperture ring not on A, the app cannot set the aperture.
+In P, Sv, Tv, Av and M the built-in flash is raised by hand. With the lens aperture ring not on A, the app cannot set the aperture. For long runs set Auto Power Off in the camera's set-up menu to Off
+or a long time (the manual says the camera stays on while the USB cable is connected; that is not confirmed with K-Lab).

@@ -6,12 +6,14 @@
 - `AF` or **F** - autofocus.
 - The keys are changed in [Settings](settings), under `Keyboard`.
 
-Turn on `Autofocus before each shot` to focus before every frame.
+Turn on `Autofocus before each shot` to focus before every frame. With a manual K-mount lens keep it off: there is no autofocus to run.
 
 ## Test shot
 
-`Test` or **T** takes a real throw-away shot to check light and framing. It is analysed like any other but not counted and not listed
-with the taken shots. To keep them, turn on `Keep test shots in the _test subfolder`.
+`Test` or **T** takes a real throw-away shot to check light and framing. It is shown and analysed like any other but not counted and
+not listed with the taken shots; the photo is marked TEST SHOT. By default it is not saved: the file goes to
+%TEMP%\PentaxK200D\test-shots and is deleted once the preview and the analysis have read it. To keep them, turn on
+`Keep test shots in the _test subfolder` (they then go to the session's _test subfolder).
 
 ## The strip of shots
 

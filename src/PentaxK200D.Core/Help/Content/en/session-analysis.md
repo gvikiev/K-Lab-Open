@@ -19,10 +19,17 @@ Some overlays need the local AI ([Settings](settings)).
 
 When an exposure or white balance change is suggested, `Use for next shot` or `Apply WB` sends it to the camera at once.
 
+## Test shots
+
+A test shot is checked too: the analysis bar says so while it is shown. It is not saved in the session's history, not counted and not
+put in the Attention filter.
+
 ## Advice
 
 Advice appears under the photo when it is on ([Settings](settings), `Show photo advice`).
 
+- `Right` and `Wrong` - was the advice right for this photo? One tap; the answer is kept on this computer and leaves it only if you
+  export diagnostics;
 - `Why?` - which rule spoke and at what value;
 - `Show` - show it on the photo;
 - `Intentional ▾` - "meant that way": for this shot, this session or always.

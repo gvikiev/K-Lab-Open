@@ -1,10 +1,18 @@
 # K-Lab — control your Pentax K200D from Windows
 
-### ⬇ [Download K-Lab 0.10.1 for Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.1/K-Lab-0.10.1-win-x64.zip)
+### ⬇ [Download K-Lab 0.10.2 for Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.2/K-Lab-0.10.2-win-x64.zip)
 
-**⬇ [Скачать K-Lab 0.10.1 для Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.1/K-Lab-0.10.1-win-x64.zip)**
+**⬇ [Скачать K-Lab 0.10.2 для Windows (zip)](https://github.com/gvikiev/K-Lab-Open/releases/download/v0.10.2/K-Lab-0.10.2-win-x64.zip)**
 
 Free beta. Windows 10/11, 64-bit. Nothing else to install.
+
+**What this repository is.** K-Lab-Open holds only the **camera layer** of K-Lab (the libraries that talk to the Pentax K200D and
+the camera helper), under the LGPL-3.0. The K-Lab program itself is **free to use but closed source**; it is downloaded from the
+Releases here, not built from this repository.
+
+**Что это за репозиторий.** В K-Lab-Open лежит только **слой работы с камерой** (библиотеки для связи с Pentax K200D и помощник
+камеры) под лицензией LGPL-3.0. Сама программа K-Lab **бесплатна, но с закрытым исходным кодом**; её скачивают из Releases, а не
+собирают из этого репозитория.
 
 ---
 
@@ -25,7 +33,8 @@ Pictured with the built-in camera simulator fed with a real photo. / Экран 
    as `C:\Tools\K-Lab`.
 2. **Camera:** MENU → set-up (wrench) → **USB connection → PC**, then switch the camera off and on, and connect the cable.
 3. **Run** `PentaxK200D.App.exe`. If Windows SmartScreen warns: "More info" → "Run anyway". When Windows asks about the
-   **K-Lab camera helper**, answer **Yes** - it needs administrator rights only to talk to the camera.
+   **K-Lab camera helper**, answer **Yes** - it needs administrator rights only to talk to the camera. The **Session** card in
+   the start window unlocks only once the camera answers ("Camera responding"); **Review** works without a camera.
 
 The full step-by-step guide, with common problems and their fixes, is in the archive: `INSTALL-EN.md` (English) and
 `INSTALL-RU.md` (Russian).
@@ -37,6 +46,8 @@ The full step-by-step guide, with common problems and their fixes, is in the arc
 2. **Камера:** MENU → настройки (гаечный ключ) → **USB-соединение → PC**, выключите и включите камеру, подключите кабель.
 3. **Запустите** `PentaxK200D.App.exe`. Если предупредит SmartScreen: «Подробнее» → «Выполнить в любом случае». Когда Windows
    спросит о **помощнике камеры K-Lab**, ответьте **«Да»** — права администратора нужны ему только для связи с камерой.
+   Карточка **«Съёмка»** в стартовом окне открывается, только когда камера ответила («Камера отвечает»); **«Просмотр»** работает
+   и без камеры.
 
 Подробная инструкция — в архиве: `INSTALL-RU.md`.
 
