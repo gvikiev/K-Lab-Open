@@ -1,0 +1,11 @@
+body:
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What did you want to do?
+    validations:
+      required: true
+  - type: textarea
+    id: instead
+    attributes:
+      label: What did the app make you do instead?

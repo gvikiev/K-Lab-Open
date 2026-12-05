@@ -1,0 +1,19 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions about installing K-Lab, connecting the K200D or reading the analysis. If something is broken, open an issue instead.
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: K-Lab version (the About window)
+  - type: input
+    id: firmware
+    attributes:
+      label: Camera firmware (if the question is about the camera)
